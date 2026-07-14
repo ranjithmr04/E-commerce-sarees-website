@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LRSilk and Sarees | Luxury Heritage Sarees</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Playfair+Display:ital,wght=0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        heritage: {
+                            gold: '#C5A880',
+                            darkGold: '#A38458',
+                            dark: '#110F0C',
+                            surface: '#1A1713',
+                            cream: '#F9F6F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-heritage-dark text-gray-100 font-sans selection:bg-heritage-gold selection:text-heritage-dark">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-heritage-dark/95 border-b border-heritage-gold/10 backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="font-serif text-xl sm:text-2xl tracking-widest text-heritage-gold font-semibold uppercase">
+                LR SILK & SAREES
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex space-x-8 text-sm uppercase tracking-widest text-gray-300">
+                <a href="#home" class="hover:text-heritage-gold transition-colors">Home</a>
+                <a href="#collection" class="hover:text-heritage-gold transition-colors">Kanjivaram</a>
+                <a href="#collection" class="hover:text-heritage-gold transition-colors">Banarasi</a>
+                <a href="#collection" class="hover:text-heritage-gold transition-colors">Collections</a>
+            </nav>
+
+            <!-- Cart Trigger -->
+            <button onclick="toggleCart(true)" class="relative flex items-center p-2 text-gray-300 hover:text-heritage-gold transition-colors">
+                <i class="fa-solid fa-bag-shopping text-xl"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-heritage-gold text-heritage-dark font-semibold text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=1920" 
+                 alt="Luxury Saree Fabric Detail" 
+                 class="w-full h-full object-cover object-center scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark via-heritage-dark/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl px-4 mt-20">
+            <span class="text-heritage-gold uppercase tracking-[0.3em] text-xs sm:text-sm font-medium mb-4 block">Handcrafted Six Yards of Elegance</span>
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl text-white font-normal leading-tight mb-6">
+                Elegance in <br class="sm:hidden"><span class="italic font-light">Every Thread</span>
+            </h1>
+            <p class="text-gray-300 text-sm sm:text-lg max-w-xl mx-auto font-light leading-relaxed mb-8">
+                Explore the timeless artistry of pure handloom silk sarees, meticulously crafted by master weavers to honor generational heritage.
+            </p>
+            <a href="#collection" class="inline-block bg-heritage-gold text-heritage-dark px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold rounded-none hover:bg-white transition-all duration-300 shadow-lg shadow-heritage-gold/10 hover:shadow-white/15">
+                Explore The Collection
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Collection Section -->
+    <section id="collection" class="py-24 bg-heritage-dark relative z-10 border-t border-heritage-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl sm:text-4xl text-white font-normal mb-3">The Signature Collection</h2>
+                <div class="w-12 h-[1px] bg-heritage-gold mx-auto mb-4"></div>
+                <p class="text-gray-400 text-sm tracking-wide">Tap on a masterpiece to view detail and weave specifications</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                <!-- Products will be generated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-heritage-surface border border-heritage-gold/20 max-w-2xl w-full rounded-none overflow-hidden relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-10 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="h-64 md:h-full relative bg-heritage-dark">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="modal-category" class="text-heritage-gold text-xs uppercase tracking-widest font-semibold block mb-2">Category</span>
+                        <h3 id="modal-title" class="font-serif text-2xl text-white mb-2">Saree Title</h3>
+                        <p id="modal-price" class="text-xl text-heritage-gold mb-4">₹ 0,000</p>
+                        <p id="modal-description" class="text-gray-400 text-sm leading-relaxed mb-6">
+                            A stunning masterpiece weaving luxury, tradition, and artistry together seamlessly.
+                        </p>
+                    </div>
+                    <button id="modal-add-btn" class="w-full bg-heritage-gold text-heritage-dark py-3 text-xs uppercase tracking-[0.15em] font-semibold hover:bg-white transition-colors duration-300">
+                        Add to Bag
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sliding Shopping Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-heritage-surface border-l border-heritage-gold/15 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="p-6 border-b border-heritage-gold/10 flex justify-between items-center">
+            <h3 class="font-serif text-xl text-white">Your Shopping Bag</h3>
+            <button onclick="toggleCart(false)" class="text-gray-400 hover:text-white text-lg">
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 space-y-6" id="cart-items">
+            <p class="text-gray-500 text-center py-12">Your shopping bag is empty.</p>
+        </div>
+
+        <div class="p-6 border-t border-heritage-gold/10 bg-heritage-dark/40">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-400 text-sm uppercase tracking-wider">Subtotal</span>
+                <span id="cart-total" class="font-serif text-xl text-heritage-gold font-semibold">₹ 0</span>
+            </div>
+            <button onclick="openCheckout()" class="w-full bg-heritage-gold text-heritage-dark py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-white transition-colors duration-300 shadow-lg shadow-heritage-gold/5">
+                Secure Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Full Screen Checkout & Payment Page Overlay -->
+    <div id="checkout-overlay" class="fixed inset-0 z-50 hidden bg-heritage-dark overflow-y-auto">
+        <div class="border-b border-heritage-gold/10 bg-heritage-surface py-4 px-6 sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <button onclick="closeCheckout()" class="text-gray-400 hover:text-heritage-gold transition-colors flex items-center space-x-2 text-sm uppercase tracking-wider">
+                    <i class="fa-solid fa-arrow-left"></i> <span>Back to Boutique</span>
+                </button>
+                <h2 class="font-serif text-lg tracking-widest text-heritage-gold">SECURE GATEWAY</h2>
+                <div class="w-20"></div>
+            </div>
+        </div>
+
+        <!-- Master Form Wrapping Checkout Inputs -->
+        <form id="checkout-form" onsubmit="event.preventDefault(); processPayment();" class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Left: Checkout Forms (Shipping & Payment) -->
+            <div class="lg:col-span-7 space-y-8">
+                
+                <!-- 01. Shipping Section -->
+                <div class="bg-heritage-surface p-8 border border-heritage-gold/10">
+                    <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-2">
+                        <span class="text-heritage-gold text-base">01.</span> Shipping Details
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase text-gray-400 mb-1">First Name <span class="text-heritage-gold">*</span></label>
+                                <input type="text" required class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase text-gray-400 mb-1">Last Name <span class="text-heritage-gold">*</span></label>
+                                <input type="text" required class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase text-gray-400 mb-1">Email Address <span class="text-heritage-gold">*</span></label>
+                            <input type="email" required class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase text-gray-400 mb-1">Shipping Address <span class="text-heritage-gold">*</span></label>
+                            <textarea required rows="3" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white resize-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase text-gray-400 mb-1">City <span class="text-heritage-gold">*</span></label>
+                                <input type="text" required class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase text-gray-400 mb-1">State <span class="text-heritage-gold">*</span></label>
+                                <input type="text" required class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase text-gray-400 mb-1">PIN Code <span class="text-heritage-gold">*</span></label>
+                                <input type="text" required pattern="[0-9]{6}" title="Please enter a valid 6-digit PIN code" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02. Payment Section -->
+                <div class="bg-heritage-surface p-8 border border-heritage-gold/10">
+                    <h3 class="font-serif text-xl text-white mb-6 flex items-center gap-2">
+                        <span class="text-heritage-gold text-base">02.</span> Payment Method
+                    </h3>
+                    
+                    <!-- Payment Tabs -->
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <button type="button" onclick="selectPaymentTab('card')" id="tab-card" class="payment-tab py-3 border border-heritage-gold text-xs uppercase tracking-wider text-center text-heritage-gold bg-heritage-gold/5 font-semibold">
+                            Card
+                        </button>
+                        <button type="button" onclick="selectPaymentTab('upi')" id="tab-upi" class="payment-tab py-3 border border-heritage-gold/10 text-xs uppercase tracking-wider text-center text-gray-400 hover:border-heritage-gold/30">
+                            UPI
+                        </button>
+                        <button type="button" onclick="selectPaymentTab('net')" id="tab-net" class="payment-tab py-3 border border-heritage-gold/10 text-xs uppercase tracking-wider text-center text-gray-400 hover:border-heritage-gold/30">
+                            Net Banking
+                        </button>
+                    </div>
+
+                    <!-- Card Form Details -->
+                    <div id="form-card" class="payment-details-form space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase text-gray-400 mb-1">Cardholder Name <span class="text-heritage-gold">*</span></label>
+                            <input type="text" id="input-cardholder" required placeholder="e.g. Priyadarshini Sen" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase text-gray-400 mb-1">Card Number <span class="text-heritage-gold">*</span></label>
+                            <input type="text" id="input-cardnumber" required pattern="[0-9\s]{13,19}" title="Please enter a valid card number" placeholder="4111 •••• •••• ••••" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase text-gray-400 mb-1">Expiry Date <span class="text-heritage-gold">*</span></label>
+                                <input type="text" id="input-expiry" required pattern="(0[1-9]|1[0-2])\/([0-9]{2})" title="Use MM/YY format" placeholder="MM/YY" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase text-gray-400 mb-1">CVV <span class="text-heritage-gold">*</span></label>
+                                <input type="password" id="input-cvv" required pattern="[0-9]{3,4}" title="3 or 4 digit CVV" placeholder="•••" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI Form Details -->
+                    <div id="form-upi" class="payment-details-form hidden space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase text-gray-400 mb-1">UPI ID (VPA) <span class="text-heritage-gold">*</span></label>
+                            <input type="text" id="input-upi" placeholder="username@upi" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                        </div>
+                        <p class="text-xs text-gray-500">A payment request will be sent to your UPI-enabled mobile app.</p>
+                    </div>
+
+                    <!-- Net Banking Form Details -->
+                    <div id="form-net" class="payment-details-form hidden space-y-4">
+                        <label class="block text-xs uppercase text-gray-400 mb-1">Select Bank <span class="text-heritage-gold">*</span></label>
+                        <select id="input-net" class="w-full bg-heritage-dark border border-heritage-gold/20 focus:border-heritage-gold outline-none px-4 py-2.5 text-sm text-white">
+                            <option value="">-- Choose Your Bank --</option>
+                            <option value="sbi">State Bank of India</option>
+                            <option value="hdfc">HDFC Bank</option>
+                            <option value="icici">ICICI Bank</option>
+                            <option value="axis">Axis Bank</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Order Summary Panel -->
+            <div class="lg:col-span-5">
+                <div class="bg-heritage-surface p-8 border border-heritage-gold/10 sticky top-28">
+                    <h3 class="font-serif text-xl text-white mb-6">Order Summary</h3>
+                    
+                    <div id="checkout-items" class="space-y-4 max-h-72 overflow-y-auto mb-6">
+                        <!-- Filled dynamically -->
+                    </div>
+
+                    <div class="border-t border-heritage-gold/10 pt-4 space-y-3">
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span>Bag Subtotal</span>
+                            <span id="checkout-subtotal">₹ 0</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span>Insured Delivery</span>
+                            <span class="text-heritage-gold font-medium">Free</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span>Estimated GST (5%)</span>
+                            <span id="checkout-gst">₹ 0</span>
+                        </div>
+                        <div class="border-t border-heritage-gold/10 pt-4 flex justify-between text-white font-medium">
+                            <span class="font-serif text-base">Grand Total</span>
+                            <span id="checkout-grand-total" class="font-serif text-lg text-heritage-gold font-semibold">₹ 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Trigger for validation -->
+                    <button type="submit" class="w-full mt-8 bg-heritage-gold text-heritage-dark py-4 text-xs uppercase tracking-[0.2em] font-bold hover:bg-white transition-colors duration-300 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-lock"></i> Authorize & Pay
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Processing Overlay Backdrop -->
+    <div id="processing-overlay" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col items-center justify-center p-4">
+        <div id="processing-spinner" class="text-center space-y-6">
+            <div class="w-16 h-16 border-4 border-heritage-gold/25 border-t-heritage-gold rounded-full animate-spin mx-auto"></div>
+            <p class="font-serif text-xl text-white tracking-widest">Processing Transaction...</p>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">Please do not refresh this page</p>
+        </div>
+
+        <div id="processing-success" class="text-center space-y-6 hidden animate-fade-in max-w-md">
+            <div class="w-20 h-20 bg-heritage-gold text-heritage-dark rounded-full flex items-center justify-center text-3xl mx-auto shadow-lg shadow-heritage-gold/25">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2 class="font-serif text-3xl text-white font-medium">Order Placed Successfully!</h2>
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Your luxury handloom saree is being carefully packaged for shipping. An invoice and tracking receipt have been sent to your email.
+            </p>
+            <button onclick="resetAndReturn()" class="inline-block bg-heritage-gold text-heritage-dark px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-bold hover:bg-white transition-colors duration-300">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0a08] py-12 border-t border-heritage-gold/5 text-center text-gray-500 text-xs tracking-wider">
+        <p class="mb-4 font-serif text-heritage-gold text-sm tracking-widest">LR SILK & SAREES</p>
+        <p>&copy; 2026 LRSilk and Sarees. Elegant Handlooms. All photos showcase handloom craftsmanship.</p>
+    </footer>
+
+    <!-- Interactive JS Functionality -->
+    <script>
+        const sarees = [
+            {
+                id: 1,
+                title: "Valkalam Silk",
+                category: "Kanjivaram Silk",
+                price: 24500,
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=800",
+                description: "Handwoven in pure mulberry silk, this classic Kanjivaram features intricate zari motifs representing traditional motifs of flora and fauna."
+            },
+            {
+                id: 2,
+                title: "Royal Crimson Brocade",
+                category: "Banarasi Silk",
+                price: 32000,
+                image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=800",
+                description: "Spun in premium Banarasi silk, highlighted by extensive gold brocade work, or 'Kora Kut', depicting Mughal floral patterns."
+            },
+            {
+                id: 3,
+                title: "Emerald Kora",
+                category: "Organza Silk",
+                price: 18900,
+                image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=800",
+                description: "Lighter than air, this delicate Organza showcases exquisite silver 'Zardozi' borders and lightweight fluid drape mechanics."
+            },
+            {
+                id: 4,
+                title: "Midnight Indigo",
+                category: "Tussar Silk",
+                price: 14200,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=800",
+                description: "Featuring raw textural organic silk fibers finished in a rich deep blue vegetable indigo dye, perfect for afternoon luxury getaways."
+            },
+            {
+                id: 5,
+                title: "Vintage Sandalwood Zari",
+                category: "Kanjivaram Silk",
+                price: 28000,
+                image: "https://images.unsplash.com/photo-1610030469668-93535c17b6b3?auto=format&fit=crop&q=80&w=800",
+                description: "A gorgeous heavy weight vintage classic utilizing hand-spun gold thread borders on an earthy golden honey hue silk fabric."
+            }
+        ];
+
+        let cart = [];
+        let activeTab = 'card';
+
+        const productGrid = document.getElementById('product-grid');
+        
+        function renderProducts() {
+            productGrid.innerHTML = sarees.map(saree => `
+                <div class="group cursor-pointer" onclick="openModal(${saree.id})">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-heritage-surface border border-heritage-gold/5 relative">
+                        <img src="${saree.image}" alt="${saree.title}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-all duration-300"></div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-start">
+                        <div>
+                            <span class="text-xs tracking-widest uppercase text-heritage-gold">${saree.category}</span>
+                            <h3 class="font-serif text-lg text-white mt-1 group-hover:text-heritage-gold transition-colors">${saree.title}</h3>
+                        </div>
+                        <p class="font-serif text-heritage-gold">₹ ${saree.price.toLocaleString('en-IN')}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function openModal(id) {
+            const saree = sarees.find(item => item.id === id);
+            if (!saree) return;
+
+            document.getElementById('modal-image').src = saree.image;
+            document.getElementById('modal-image').alt = saree.title;
+            document.getElementById('modal-category').innerText = saree.category;
+            document.getElementById('modal-title').innerText = saree.title;
+            document.getElementById('modal-price').innerText = `₹ ${saree.price.toLocaleString('en-IN')}`;
+            document.getElementById('modal-description').innerText = saree.description;
+            
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(saree.id);
+                closeModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            if (document.getElementById('checkout-overlay').classList.contains('hidden')) {
+                document.body.style.overflow = 'auto'; 
+            }
+        }
+
+        function addToCart(id) {
+            const product = sarees.find(item => item.id === id);
+            const cartItemIndex = cart.findIndex(item => item.id === id);
+
+            if (cartItemIndex > -1) {
+                cart[cartItemIndex].quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+            toggleCart(true); 
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCountLabel = document.getElementById('cart-count');
+            const cartTotalLabel = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCountLabel.innerText = totalItems;
+            cartTotalLabel.innerText = `₹ ${totalPrice.toLocaleString('en-IN')}`;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `<p class="text-gray-500 text-center py-12">Your shopping bag is empty.</p>`;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-4 border-b border-heritage-gold/5 pb-4">
+                    <img src="${item.image}" alt="${item.title}" class="w-16 h-20 object-cover bg-heritage-dark border border-heritage-gold/10">
+                    <div class="flex-1">
+                        <h4 class="font-serif text-white text-sm font-medium">${item.title}</h4>
+                        <span class="text-xs text-heritage-gold">${item.category}</span>
+                        <p class="text-xs text-gray-400 mt-1">Qty: ${item.quantity}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-serif text-sm text-white">₹ ${(item.price * item.quantity).toLocaleString('en-IN')}</p>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-500 hover:text-rose-400 text-xs mt-2 transition-colors">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- CHECKOUT & PAYMENT LOGIC ---
+
+        function openCheckout() {
+            if (cart.length === 0) {
+                alert("Your shopping bag is empty. Please select a saree to purchase first.");
+                return;
+            }
+            toggleCart(false);
+
+            const checkoutItems = document.getElementById('checkout-items');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const gst = Math.round(subtotal * 0.05);
+            const grandTotal = subtotal + gst;
+
+            checkoutItems.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center text-sm py-2">
+                    <div class="flex items-center space-x-3">
+                        <img src="${item.image}" alt="${item.title}" class="w-10 h-12 object-cover border border-heritage-gold/15">
+                        <div>
+                            <p class="text-white font-serif font-medium">${item.title} <span class="text-xs text-gray-500">x ${item.quantity}</span></p>
+                            <p class="text-[10px] uppercase text-heritage-gold tracking-wide">${item.category}</p>
+                        </div>
+                    </div>
+                    <p class="font-serif text-gray-300">₹ ${(item.price * item.quantity).toLocaleString('en-IN')}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('checkout-subtotal').innerText = `₹ ${subtotal.toLocaleString('en-IN')}`;
+            document.getElementById('checkout-gst').innerText = `₹ ${gst.toLocaleString('en-IN')}`;
+            document.getElementById('checkout-grand-total').innerText = `₹ ${grandTotal.toLocaleString('en-IN')}`;
+
+            document.getElementById('checkout-overlay').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Sync current validation setup
+            selectPaymentTab(activeTab);
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-overlay').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function selectPaymentTab(tab) {
+            activeTab = tab;
+            
+            // UI Visual Selection Classes Update
+            const tabs = ['card', 'upi', 'net'];
+            tabs.forEach(t => {
+                const element = document.getElementById(`tab-${t}`);
+                const formElement = document.getElementById(`form-${t}`);
+                
+                if (t === tab) {
+                    element.className = "payment-tab py-3 border border-heritage-gold text-xs uppercase tracking-wider text-center text-heritage-gold bg-heritage-gold/5 font-semibold";
+                    formElement.classList.remove('hidden');
+                } else {
+                    element.className = "payment-tab py-3 border border-heritage-gold/10 text-xs uppercase tracking-wider text-center text-gray-400 hover:border-heritage-gold/30";
+                    formElement.classList.add('hidden');
+                }
+            });
+
+            // Adjust form field validation dynamically
+            const cardInputs = [
+                document.getElementById('input-cardholder'),
+                document.getElementById('input-cardnumber'),
+                document.getElementById('input-expiry'),
+                document.getElementById('input-cvv')
+            ];
+            const upiInput = document.getElementById('input-upi');
+            const netSelect = document.getElementById('input-net');
+
+            if (tab === 'card') {
+                cardInputs.forEach(input => input.setAttribute('required', ''));
+                upiInput.removeAttribute('required');
+                netSelect.removeAttribute('required');
+            } else if (tab === 'upi') {
+                cardInputs.forEach(input => input.removeAttribute('required'));
+                upiInput.setAttribute('required', '');
+                netSelect.removeAttribute('required');
+            } else {
+                cardInputs.forEach(input => input.removeAttribute('required'));
+                upiInput.removeAttribute('required');
+                netSelect.setAttribute('required', '');
+            }
+        }
+
+        function processPayment() {
+            const processingOverlay = document.getElementById('processing-overlay');
+            const spinner = document.getElementById('processing-spinner');
+            const success = document.getElementById('processing-success');
+
+            processingOverlay.classList.remove('hidden');
+            spinner.classList.remove('hidden');
+            success.classList.add('hidden');
+
+            setTimeout(() => {
+                spinner.classList.add('hidden');
+                success.classList.remove('hidden');
+            }, 3000);
+        }
+
+        function resetAndReturn() {
+            cart = [];
+            updateCartUI();
+            
+            document.getElementById('processing-overlay').classList.add('hidden');
+            document.getElementById('checkout-overlay').classList.add('hidden');
+            document.getElementById('checkout-form').reset();
+            
+            document.body.style.overflow = 'auto';
+            window.location.hash = "#home";
+        }
+
+        // Initialize Products
+        renderProducts();
+    </script>
+</body>
+</html>
